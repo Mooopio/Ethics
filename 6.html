@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Engineering: Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#17213a;--mut:#596580;--line:#cfd6e4;--acc:#c2500f;--mark:#ffe3a3;--ok:#d5f2e3;--no:#fbdcdc;color-scheme:light}
+[data-theme=dark]{--bg:#121a2c;--card:#1b2540;--ink:#e8ecf6;--mut:#a3aec8;--line:#334064;--acc:#ff9752;--mark:#6b5215;--ok:#17503a;--no:#6b2a32;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.2}
+header,main{max-width:820px;margin:auto;padding:16px}
+header h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:12px 0;border-left:10px solid var(--acc);padding-left:14px}
+nav{position:sticky;top:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px;border-bottom:1px solid var(--line);z-index:2}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc)}
+section{display:none}section.on{display:block;animation:in .25s}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none}}
+details,.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}details[open]>summary{color:var(--acc);margin-bottom:8px}
+mark{background:var(--mark);color:inherit;padding:0 3px}
+.tip{border-left:4px solid var(--acc);padding-left:12px;color:var(--mut)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.q button{display:block;width:100%;text-align:left;margin:6px 0}
+button.ok{background:var(--ok)}button.no{background:var(--no)}
+.ex{display:none;color:var(--mut)}.ex.on{display:block}
+@media print{nav{display:none}}
+</style></head><body>
+<header><h1>Social Engineering</h1><p>Lecture 6 exam prep: learn it, compress it, test yourself, revise it.</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="Explanation">
+<button onclick="toggleAll(this)">Open or close all</button>
+<details open><summary>1. What it is</summary>
+<p><mark>A nontechnical attack that relies on human interaction to trick or coerce a victim into revealing information or violating normal security practices.</mark></p>
+<p>Think of it this way: instead of picking the lock, the attacker persuades someone to open the door.</p>
+<ul><li>Pretending to be <b>technical support</b> or <b>someone in authority</b>.</li><li><b>Dressing</b> to look authoritative.</li><li>Tools: <b>instant messaging, mobile phones, Trojan horses</b>.</li></ul>
+<p><b>End goal:</b> the victim drops their guard, or the attacker gains enough information to plan a later attack.</p></details>
+
+<details><summary>2. The con artist's levers</summary>
+<p>A social engineer works like a con artist, pushing on normal human traits.</p>
+<ul><li><b>Moral obligation:</b> the victim helps out of a sense of duty. "I'm locked out and my boss is waiting."</li>
+<li><b>Trust:</b> people naturally trust; attackers exploit it with buzzwords or other means.</li>
+<li><b>Threats:</b> the victim is threatened if they do not comply.</li>
+<li><b>Something for nothing:</b> big rewards promised for little or no work. "You won a free laptop."</li>
+<li><b>Ignorance:</b> people do not realise the danger or see it as a threat.</li></ul></details>
+
+<details><summary>3. Why it works</summary>
+<ul><li><b>Lack of a technological fix:</b> technology has <mark>little or no impact</mark> on blunting it.</li>
+<li><b>Insufficient security policies:</b> rules on handling information and resources are often incomplete.</li>
+<li><b>Difficult detection:</b> an attack on technology may leave <b>log</b> entries or trip an <b>IDS</b> (intrusion detection system, a digital burglar alarm). Social engineering probably won't.</li>
+<li><b>Lack of training:</b> staff cannot recognise it.</li></ul>
+<p class="tip">Extra context beyond the slides: tools such as email filtering and multi-factor authentication reduce some risk. In the exam, give the lecture's point: technology alone does not solve it.</p></details>
+
+<details><summary>4. Its power: trust and habit</summary>
+<p><b>Trust:</b> a uniform or the right words raise trust. Someone in <b>scrubs with a stethoscope</b> seems to belong in a hospital.</p>
+<p><b>Habit and nature:</b> people take the same route, say the same things and act without thinking. Breaking a habit takes conscious effort. An attacker observes habits to <b>track people, follow groups, and gain entry to buildings or information</b>. Example: holding the door for whoever walks behind you.</p></details>
+
+<details><summary>5. Four phases, three stages</summary>
+<ol><li><b>Research:</b> footprinting (gathering details about a target) by research and observation. Sources: phishing, websites, employees, company tours, other interactions.</li>
+<li><b>Select</b> a person or group with the access or information needed. Frustrated, overconfident or arrogant people may share readily; such a person can become an <mark>insider threat</mark>.</li>
+<li><b>Forge a relationship</b> through conversations, discussions, emails or other means.</li>
+<li><b>Exploit</b> the relationship and extract the information.</li></ol>
+<p><mark>Process: Research = step 1. Develop = steps 2 and 3. Exploit = step 4.</mark></p>
+<p class="tip">Like fishing: study the water, pick a fish, offer bait, reel in.</p></details>
+
+<details><summary>6. Common targets</summary>
+<ul><li><b>Receptionists:</b> see many people and hear a lot; their job is to be helpful, not security focused.</li>
+<li><b>Help desk:</b> fake support requests or leading questions yield information.</li>
+<li><b>System administrators:</b> deep knowledge of infrastructure, applications, development plans, sometimes the whole network. The author's technique: ask about their experience and career path, then steer to what they do now.</li>
+<li><b>Executives:</b> not focused on security; focused on business processes, sales, finance and other areas.</li>
+<li><b>Users:</b> among the biggest sources of leaks, since they handle, process and manage information daily and may be unprepared to do it safely.</li></ul></details>
+
+<details><summary>7. Reading example: administrator backdoors</summary>
+<p>A <b>backdoor account</b> is a shortcut that lets an administrator log in or do tasks while skipping the safer, permitted methods. The author has nothing against shortcuts, only their misuse.</p>
+<ul><li><b>Why created:</b> a spare way in if primary accounts are lost or locked.</li>
+<li><b>Why dangerous:</b> often unmonitored or forgotten; after the creator leaves, the account remains, unsecured and unknown.</li>
+<li><b>Link to the topic:</b> a social engineer knows admins do this and looks for clues.</li></ul>
+<p class="tip">It is like a spare key under the mat that stays there after you move out.</p></details>
+
+<details><summary>8. Social networking</summary>
+<p>Millions post daily on Facebook, Twitter and others: <b>personal information, photos, location, friends, business information, likes and dislikes</b>.</p>
+<p><b>Ask before posting:</b></p><ul><li>Have I thought about what to share?</li><li>How sensitive is it, and could it be used negatively?</li><li>Would I share it freely offline?</li><li>Do I want it available for a long time, or forever?</li></ul>
+<p>It has made the attacker's job much easier: data once hard to get now takes a few clicks. An attacker can gather <b>location, personal data, company information, photos of private or secure facilities, coworker information, and event or vacation information</b>.</p></details>
+
+<details><summary>9. Scams that prey on human nature</summary>
+<div class="wrap"><table><tr><th>Scam</th><th>How it works</th><th>Trait used</th></tr>
+<tr><td>Secret details about a celebrity's death</td><td>A post offering information about public figures</td><td>Curiosity</td></tr>
+<tr><td>I'm stranded abroad, send money</td><td>Claims to be someone you know, without money or in a bad situation</td><td>Compassion, trust</td></tr>
+<tr><td>Did you see this picture of J-Lo?</td><td>Intriguing question leads to a <b>fake login screen</b> that captures your password</td><td>Curiosity</td></tr>
+<tr><td>Test your IQ</td><td>Quiz, then a form asking for your information to see results</td><td>Love of quizzes</td></tr></table></div></details>
+
+<details><summary>10. Countermeasures</summary>
+<p>As an ethical hacker or security professional, recommend and train users to:</p>
+<ol><li>Not mix personal and professional information.</li><li>Verify contacts; don't connect with just anyone.</li><li>Not reuse passwords across social sites.</li><li>Think before posting: it can be found years later.</li><li>Avoid posting details that let someone learn more about you, impersonate you, or coax others into revealing more.</li></ol></details>
+</section>
+
+<section id="Summary">
+<h2>High-yield summary</h2>
+<ul>
+<li><b>Definition:</b> nontechnical, human interaction, trick or coerce, reveal information or break security practice.
+<li><b>Goal:</b> lower guard, or gather information for a later attack.
+<li><b>Levers:</b> moral obligation, trust, threats, something for nothing, ignorance.
+<li><b>Why it works:</b> no tech fix, weak policies, hard detection, poor training.
+<li><b>Power:</b> trust (uniform, right words) and habit.
+<li><b>Phases:</b> research, select, forge, exploit.
+<li><b>Targets:</b> receptionists, help desk, sysadmins, executives, users.
+<li><b>Social media:</b> cheap, fast source of intelligence.
+<li><b>Defence:</b> separate, verify, unique passwords, think, limit.
+</ul>
+<h2>Memory triggers</h2>
+<div class="wrap"><table><tr><th>Topic</th><th>Mnemonic</th></tr>
+<tr><td>5 levers</td><td><b>M</b>any <b>T</b>igers <b>T</b>rick <b>S</b>leepy <b>I</b>nterns (Moral, Trust, Threats, Something, Ignorance)</td></tr>
+<tr><td>Why it works</td><td><b>F</b>our <b>P</b>roblems <b>D</b>efeat <b>T</b>eams (Fix, Policies, Detection, Training)</td></tr>
+<tr><td>4 phases</td><td><b>R</b>eally <b>S</b>neaky <b>F</b>oxes <b>E</b>xploit (Research, Select, Forge, Exploit)</td></tr>
+<tr><td>5 targets</td><td><b>R</b>eal <b>H</b>ackers <b>S</b>eek <b>E</b>asy <b>U</b>sers</td></tr>
+<tr><td>4 scams</td><td>Dead star, stranded friend, photo, quiz</td></tr>
+<tr><td>Posting check</td><td><b>TSOF</b>: Thought, Sensitive, Offline, Forever</td></tr></table></div>
+<h2>Compare</h2>
+<div class="wrap"><table><tr><th>A</th><th>B</th></tr>
+<tr><td><b>Technical attack:</b> may leave logs or trip an IDS</td><td><b>Social engineering:</b> probably neither</td></tr>
+<tr><td><b>Trust:</b> victim believes the attacker</td><td><b>Moral obligation:</b> victim feels duty to help</td></tr>
+<tr><td><b>Threats:</b> fear of consequences</td><td><b>Something for nothing:</b> hope of reward</td></tr>
+<tr><td><b>Policy:</b> states how to handle information</td><td><b>Training:</b> teaches how to recognise attacks</td></tr></table></div>
+<h2>Traps</h2>
+<ul><li>"Nontechnical" attacks can still use technical tools, such as Trojan horses.<li>There are 4 phases but 3 process stages. Develop covers steps 2 <i>and</i> 3.<li>Footprinting is research, not exploitation.<li>Phishing is listed as an information source in phase 1.<li>Helpfulness is a risk for receptionists.</ul>
+<h2>Spaced repetition</h2>
+<p>Study in three chunks: <b>concepts</b> (1–4), <b>attack</b> (5–7), <b>social media and defence</b> (8–10). Review today, then after 1, 3, 7 and 14 days. Recall from memory first, then check. Exam sooner? Review after 1 hour, that evening and next morning.</p>
+</section>
+
+<section id="MCQs"><h2>Multiple choice</h2><p id="score" aria-live="polite"></p><button onclick="build()">Restart and reshuffle</button><div id="quiz"></div></section>
+<section id="Written"><h2>Written questions</h2><p>Answer aloud or on paper before opening the model answer.</p><div id="written"></div></section>
+
+<section id="Revision">
+<h2>Night-before sheet</h2><button onclick="print()">Print</button>
+<div class="q"><p><b>SE</b> = nontechnical + human interaction + trick/coerce → information or broken security practice.</p>
+<p><b>Goal:</b> drop guard / gather information for later attack. <b>Tools:</b> IM, phones, Trojans.</p>
+<p><b>Levers:</b> Moral, Trust, Threats, Something for nothing, Ignorance.</p>
+<p><b>Works because:</b> no tech fix, poor policy, hard to detect, no training.</p>
+<p><b>Power:</b> trust (scrubs, uniform) and habit (entry to buildings).</p>
+<p><b>Phases:</b> Research (footprint) → Select (frustrated, overconfident, arrogant) → Forge → Exploit. <b>Stages:</b> Research (1), Develop (2–3), Exploit (4).</p>
+<p><b>Targets:</b> reception (hears all), help desk (fake tickets), sysadmin (knows network), executives (business focus), users (handle data).</p>
+<p><b>Backdoor:</b> spare account, unmonitored, forgotten.</p>
+<p><b>Social media leaks:</b> location, personal, company, facility photos, coworkers, vacations.</p>
+<p><b>Scams:</b> celebrity death, stranded, fake login picture, IQ form.</p>
+<p><b>Defence:</b> separate work and personal, verify contacts, no password reuse, think (permanent), limit personal details.</p></div>
+</section>
+</main>
+<script>
+// level | question | correct | wrong | wrong | wrong | explanation
+const M=`E|Social engineering is mainly|Nontechnical and based on human interaction|A network protocol flaw|An automated port scan|A hardware failure|It targets people.
+E|Which is a goal of social engineering?|Getting a victim to reveal information|Patching software|Encrypting backups|Speeding up logins|Trick or coerce into revealing or violating.
+M|Which is named in the lecture as an effective tool?|Trojan horses|Load balancers|RAID arrays|Compilers|Listed with instant messaging and mobile phones.
+E|"You'll win a fortune for one click" uses|Something for nothing|Moral obligation|Threats|Habit|Big reward, little work.
+M|Helping a caller out of a sense of duty shows|Moral obligation|Ignorance|Something for nothing|Threats|The key word is duty.
+M|Using buzzwords to sound like an insider exploits|Trust|Threats|Greed|Policy|Buzzwords build trust.
+E|"Do it or you'll be fired" is|A threat|A moral obligation|Footprinting|A reward|Non-compliance is punished.
+M|Which is NOT a lecture reason SE works?|Weak encryption algorithms|Insufficient policies|Difficult detection|Lack of training|The reasons are human and organisational.
+M|Technology's effect on blunting SE is described as|Little or none|Complete|Very high|Guaranteed by an IDS|Lack of a technological fix.
+H|Why is SE harder to detect than a technical attack?|It probably leaves no log entry or IDS alert|It always uses encryption|It disables every log|It only happens at night|Note "probably", not "disables".
+M|The scrubs and stethoscope example illustrates|Trust from appearance|Threats|Footprinting|Password reuse|Appearance signals authority.
+M|Following routines without thinking refers to|Human habit and nature|Moral obligation|Insider threat|Policy failure|Attackers observe habits.
+E|The first phase uses|Footprinting and observation|Exploitation|Extortion|Relationship forging|Research comes first.
+H|The "Develop" stage covers|Steps 2 and 3|Step 1 only|Steps 3 and 4|Step 4 only|Select, then forge.
+H|Selecting an arrogant employee belongs to which stage?|Develop|Research|Exploit|Countermeasure|Selection is step 2, inside Develop.
+M|A frustrated employee who shares readily can become|An insider threat|A firewall|An IDS|A backdoor|Stated under step 2.
+M|Who is described as meant to be helpful, so not security focused?|Receptionists|System administrators|Auditors|Developers|Helpfulness is the weakness.
+M|Fake support requests target|Help desk personnel|Executives|Receptionists|Vendors|Support is their job.
+H|Who is most likely to know future development plans and infrastructure?|System administrators|Receptionists|Ordinary users|Visitors|High-level technical knowledge.
+M|Why are executives targeted?|Their focus is business, not security|They configure the IDS|They run the help desk|They never use email|Sales, finance and processes come first.
+H|The main risk of a forgotten backdoor account is that it|Stays unsecured and unmonitored|Uses too much disk|Deletes logs automatically|Expires too soon|No one knows it exists.
+M|A "picture of J-Lo" link typically leads to|A fake login screen|A software patch|A password manager|A company tour|It phishes credentials.
+H|A "friend" asks for money from abroad. Best first action?|Verify through a separate, known channel|Reply asking if it is really them|Send a small amount|Forward it to friends|The account may be compromised.
+E|Which is a recommended countermeasure?|Don't reuse passwords across sites|Accept all contacts|Mix work and personal posts|Post vacation dates early|From the countermeasures slide.`;
+const W=[
+['Short: Define social engineering.','A nontechnical attack involving human interaction that tricks or coerces a victim into revealing information or violating normal security practices.'],
+['Short: List the five traits con artists exploit.','Moral obligation, trust, threats, something for nothing, ignorance.'],
+['Short: Why is it hard to detect?','Unlike technical attacks, it probably leaves no tracks in log files and does not trip an IDS.'],
+['Short: Map the four phases to the three stages.','Research = step 1 (footprinting). Develop = steps 2 (select a target) and 3 (forge a relationship). Exploit = step 4 (extract information).'],
+['Short: What should you ask before posting?','Have I thought about it? How sensitive is it and could it be misused? Would I share it offline? Do I want it available long term or forever?'],
+['Short: Why are users a major source of leaks?','They handle, process and manage information daily and may be unprepared to do so safely.'],
+['Long: Explain why social engineering works.','(1) No technological fix: technology has little or no effect on it. (2) Policies for handling information and resources are incomplete or insufficient. (3) Detection is difficult: no likely log entry or IDS alert. (4) Training is missing or weak, so staff cannot recognise it. Conclusion: it attacks people, so defence needs clear policy and regular training.'],
+['Long: Describe the phases with an example.','An attacker <b>researches</b> a firm through its website, employees and tours. They <b>select</b> an employee with useful access, perhaps a frustrated one. They <b>forge a relationship</b> by email or conversation. Finally they <b>exploit</b> it to extract information. Stages: Research, Develop, Exploit. Defence: limit public information, train staff, verify requests.'],
+['Long: Discuss common targets and why each is chosen.','Receptionists: see and hear much, expected to help. Help desk: can be drawn out by fake requests and leading questions. System administrators: broad knowledge of network and plans. Executives: focused on business, not security. Users: handle information daily, often unprepared.'],
+['Long: How does social networking aid attackers, and what are the countermeasures?','It offers large volumes of data cheaply: location, personal and company details, facility photos, coworkers, travel. Scams exploit human nature (celebrity news, stranded friend, fake login, IQ quiz). Countermeasures: separate personal and professional information, verify contacts, avoid password reuse, remember posts persist, limit details usable for impersonation, and train users.']];
+const $=i=>document.getElementById(i),names=['Explanation','Summary','MCQs','Written','Revision'],labels=['Explanation','Summary','MCQs','Written questions','Revision sheet'];
+let done=0,right=0;
+function show(n){names.forEach((s,i)=>{$(s).classList.toggle('on',s==n);$('nav').children[i].setAttribute('aria-pressed',s==n)});scrollTo(0,0)}
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=labels[i];b.onclick=()=>show(n);$('nav').append(b)});
+const t=document.createElement('button');t.textContent='Light / dark';const R=document.documentElement;
+if(matchMedia('(prefers-color-scheme:dark)').matches)R.dataset.theme='dark';
+t.onclick=()=>R.dataset.theme=R.dataset.theme=='dark'?'light':'dark';$('nav').append(t);
+function toggleAll(){const d=[...document.querySelectorAll('#Explanation details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o)}
+function build(){done=right=0;$('quiz').innerHTML='';const rows=M.split('\n');$('score').textContent=`Answered 0 of ${rows.length}`;
+rows.forEach((r,i)=>{const[l,q,a,b,c,d,e]=r.split('|'),box=document.createElement('div');box.className='q';
+box.innerHTML=`<p><b>${i+1}. ${q}</b> <small>(${{E:'easy',M:'medium',H:'hard'}[l]})</small></p>`;
+const ex=document.createElement('p');ex.className='ex';ex.textContent=`Answer: ${a}. ${e}`;let answered=false;
+const opts=[a,b,c,d].sort(()=>Math.random()-.5).map(o=>{const x=document.createElement('button');x.textContent=o;x.onclick=()=>{if(answered)return;answered=true;done++;if(o==a)right++;else x.className='no';opts.find(y=>y.textContent==a).className='ok';ex.classList.add('on');$('score').textContent=`Answered ${done} of ${rows.length}, correct ${right}`};return x});
+const h=document.createElement('button');h.textContent='Show or hide explanation';h.onclick=()=>ex.classList.toggle('on');
+box.append(...opts,h,ex);$('quiz').append(box)})}
+W.forEach(([q,a])=>$('written').insertAdjacentHTML('beforeend',`<details><summary>${q}</summary><p>${a}</p></details>`));
+build();show('Explanation');
+</script></body></html>
