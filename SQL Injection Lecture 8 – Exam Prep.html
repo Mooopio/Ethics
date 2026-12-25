@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL Injection Lecture 8 – Exam Prep</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1b1f2a;--mut:#5b6475;--ac:#4f46e5;--acs:#eef0ff;--ok:#15803d;--oks:#e7f6ec;--bad:#b91c1c;--bads:#fdeaea;--hi:#fff3b0;--bd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e7eaf2;--mut:#9aa3b5;--ac:#8b86ff;--acs:#23274a;--ok:#4ade80;--oks:#12301f;--bad:#f87171;--bads:#3a1717;--hi:#5a4b00;--bd:#2a3040}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#e7eaf2;--mut:#9aa3b5;--ac:#8b86ff;--acs:#23274a;--ok:#4ade80;--oks:#12301f;--bad:#f87171;--bads:#3a1717;--hi:#5a4b00;--bd:#2a3040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.bar{max-width:900px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:1.05rem;margin:0}
+nav{max-width:900px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button,.tg{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;white-space:nowrap;transition:.2s}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:18px 16px 60px}
+section{display:none;animation:f .35s ease}section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:0 0 12px;padding:0 16px}
+summary{cursor:pointer;font-weight:650;padding:13px 0;color:var(--ac)}
+details[open] summary{border-bottom:1px solid var(--bd);margin-bottom:10px}
+details>div,details>ul,details>table{margin-bottom:14px}
+mark{background:var(--hi);color:inherit;padding:0 3px;border-radius:3px}
+.def{border-left:4px solid var(--ac);background:var(--acs);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.an{border-left:4px solid var(--ok);background:var(--oks);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.tr{border-left:4px solid var(--bad);background:var(--bads);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--acs)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.q p{margin:0 0 8px;font-weight:600}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);cursor:pointer;font:inherit;transition:.2s}
+.o:hover{border-color:var(--ac)}.o.c{background:var(--oks);border-color:var(--ok)}.o.w{background:var(--bads);border-color:var(--bad)}
+.ex{display:none;margin-top:8px;font-size:.93rem;color:var(--mut)}.ex.s{display:block;animation:f .3s}
+.sc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);background:var(--ac);color:#fff;padding:6px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;font-size:.9rem;z-index:4}
+.model{display:none;background:var(--oks);border-radius:8px;padding:10px 14px;margin-top:8px}.model.s{display:block}
+.tg{margin-top:6px}
+.sheet{border:2px dashed var(--ac);border-radius:14px;padding:6px 18px;background:var(--card)}
+h2{margin:0 0 12px}h3{margin:16px 0 4px}
+</style>
+</head>
+<body>
+<header>
+<div class="bar"><h1>🗄️ SQL Injection · Lecture 8 · Exam Prep</h1><button class="tg" id="th" aria-label="Toggle theme">🌓 Theme</button></div>
+<nav id="nav"></nav>
+</header>
+<main>
+
+<section id="explain" class="on">
+<h2>Deep Explanation</h2>
+<details open><summary>1 · What is SQL, and what is a SQL injection attack?</summary>
+<div class="def"><b>SQL</b> (pronounced “sequel”) = Structured Query Language, used to specify database queries.</div>
+<ul><li>Attacks target websites or web applications powered by a <b>back-end database</b>.</li>
+<li>The attack relies on <b>strategically inserting malicious code/statements</b> into existing queries, aiming to view or manipulate data stored in the database tables.</li>
+<li>Code is inserted into an existing line of code <mark>before it is executed</mark> by the database. If successful, the attacker’s own code runs.</li></ul>
+<div class="an">💡 Analogy: slipping an extra instruction into a note before it's read aloud, so the reader unknowingly follows your instruction too.</div></details>
+
+<details open><summary>2 · Why it is dangerous</summary>
+<p>Many developers are <b>unaware</b> of the threat, don’t understand its seriousness, or don’t know how to defend against it — this is what makes it dangerous in the real world.</p></details>
+
+<details open><summary>3 · What developers should know</summary>
+<ul><li>SQL injection is typically caused by <mark>flaws in the web application</mark>, not the database itself.</li>
+<li>It is at the source of many <b>high-level / well-known attacks</b>.</li>
+<li>Goal: submit commands through a web application <b>to the database</b>.</li>
+<li>Usual cause: <b>improper or absent input validation</b>, letting code pass unimpeded to the database without being verified.</li></ul></details>
+
+<details><summary>4 · From the attacker's side: detecting vulnerability</summary>
+<p>Vulnerability is <b>very easy to detect</b>: visiting a suspect site and getting it to generate error messages can indicate a potential vulnerability.</p>
+<ul><li>Indicators of possible vulnerability: an <b>“Internal Server Error”</b> or other inappropriate result, a <b>blank page</b>, <b>no reaction</b> at all (no error/success message), or a <b>success message for malicious code</b>.</li></ul></details>
+
+<details open><summary>5 · Worked example: bypassing login with comments</summary>
+<p>A login form asks for username/password. Entering a username followed by <b>double hyphens (--)</b> makes some databases treat the rest of the line as a <b>comment</b>, not executed.</p>
+<div class="def">Normal query for user John: <code>SELECT * FROM Users WHERE User_Name = 'John' AND Password = 'Smith';</code></div>
+<div class="def">Attacker enters <code>John'--</code> in the username field, producing: <code>SELECT * FROM Users WHERE User_Name = 'John'-- AND Password = 'Smith';</code></div>
+<p>The password check is commented out, so if a user named John exists, the attacker can <mark>log in as John without knowing the password</mark>.</p></details>
+
+<details open><summary>6 · Results / impact of SQL injection</summary>
+<ul><li><b>Identity spoofing</b> by inserting bogus/misleading information</li>
+<li><b>Price alteration</b> in e-commerce applications</li>
+<li><b>Data alteration or replacement</b> with attacker-created information</li>
+<li><b>Privilege escalation</b></li>
+<li><b>Denial of service</b> by flooding the server with requests to overwhelm it</li>
+<li><b>Data extraction and disclosure</b> of all data on the system</li>
+<li><b>Destruction or corruption of data</b> (rewriting, altering, etc.)</li>
+<li><b>Eliminating or altering transactions</b> that have been or will be committed</li></ul></details>
+
+<details><summary>7 · Locating databases on the network</summary>
+<div class="def"><b>SQLPing 3.0</b>: performs both active and passive scans of a network to identify SQL Server/MSDE installations.</div>
+<div class="def"><b>SQLRecon</b>: similar to SQLPing, but offers extra techniques to discover hidden SQL Server installations.</div>
+<p>Either tool reveals SQL Server installations an organization may be unaware of.</p></details>
+
+<details open><summary>8 · Anatomy of an attack — Step 1: acquiring a target</summary>
+<p><b>Google hacking</b>: using advanced search-query commands to uncover vulnerable sites through trial and effort. Example query patterns:</p>
+<ul><li><code>inurl:index.php?id=</code></li><li><code>inurl:trainers.php?id=</code></li><li><code>inurl:buy.php?category=</code></li><li><code>inurl:article.php?ID=</code></li><li><code>inurl:pageid=</code></li><li><code>inurl:games.php?id=</code></li><li><code>inurl:page.php?file=</code></li></ul></details>
+
+<details open><summary>9 · Step 2: testing for vulnerability (single quote test)</summary>
+<p>Add a single quote to the end of a URL parameter, e.g. <code>http://www.somesite.com/default.php?id=1'</code> (the id variable likely pulls content from a database).</p>
+<p>Press Enter and observe: if an <b>error is returned</b>, the site is vulnerable to SQL injection (degree unknown). <mark>General rule: SQL errors returned → possibly vulnerable.</mark></p></details>
+
+<details open><summary>10 · Step 3: initiating the attack — mapping the database structure</summary>
+<p>Append an <code>ORDER BY</code> statement: <code>http://www.somesite.com/default.php?id=1 order by 1</code>.</p>
+<ol><li>If no error, increment the number (order by 2, 3, …).</li><li>Keep incrementing until an error appears.</li><li>The last number that did <b>not</b> error = the <b>number of columns</b> in the database table.</li></ol></details>
+
+<details><summary>11 · Altering data via forms</summary>
+<p>Forms (login forms, etc.) connected to a database may be vulnerable depending on design flaws. <b>Any form</b> that solicits data and connects to a database can be a target.</p></details>
+
+<details open><summary>12 · Worked example: email form injection</summary>
+<p>A form asks for an email address, searches the database, and emails that address. Entering <code>link@hyrule.com'</code> (with a trailing single quote):</p>
+<div class="def">If unprotected: <code>SELECT data FROM table WHERE Emailinput = 'link@hyrule.com'';</code> — an error should appear.</div>
+<ul><li><b>Well-designed / sanitized app</b>: no message appears.</li><li><b>Unsanitized app</b>: an error message may appear, indicating a possible flaw to exploit.</li></ul>
+<div class="def">More advanced injected query example: <code>SELECT data FROM table WHERE Emailinput = 'Y'; UPDATE table SET email = 'farore@hyrule.com' WHERE email = 'din@hyrule.com';</code></div>
+<div class="tr">⚠️ Note: products like Microsoft SQL Server and Oracle Siebel allow <b>several statements separated by semicolons</b> to run at once — this is what makes stacking a malicious UPDATE possible.</div></details>
+
+<details open><summary>13 · Blind SQL injection</summary>
+<p>Used when the target <b>returns no messages</b> regardless of input — you are “flying blind.” A blind SQL injection does not depend on error messages, and like other SQL injections can <b>manipulate, destroy, or extract</b> data.</p>
+<div class="def">Example testing for a <code>users</code> table: <code>; IF EXISTS(SELECT * FROM users) WAITFOR DELAY '0:0:10'--</code></div>
+<ul><li>If the table doesn't exist: an error message shown immediately.</li><li>If it <b>does</b> exist: the response is <b>delayed 10 seconds</b> before the same message appears.</li></ul>
+<p>Since the system gives no direct message, the attacker sends queries designed to <mark>force information out indirectly</mark> (e.g. via timing).</p></details>
+</section>
+
+<section id="summary">
+<h2>Smart Summary</h2>
+<div class="sheet"><ul>
+<li><b>SQL</b> = Structured Query Language, targets apps with a back-end database</li>
+<li><b>Cause</b>: flaws in the web application (improper/absent input validation), not the database</li>
+<li><b>Detect</b>: error messages, blank page, no reaction, or success message for malicious code</li>
+<li><b>Classic bypass</b>: <code>'--</code> comments out the rest of a query (e.g. password check)</li>
+<li><b>Impacts</b>: spoofing, price alteration, data alteration/replacement, privilege escalation, DoS, data extraction, destruction, transaction tampering</li>
+<li><b>Recon tools</b>: SQLPing 3.0, SQLRecon</li>
+<li><b>Attack anatomy</b>: Google hacking (target) → single-quote test (vulnerability) → ORDER BY (column count) → form injection → blind injection if no messages</li>
+<li><b>Blind injection</b>: uses timing (e.g. WAITFOR DELAY) instead of error messages</li></ul></div>
+</section>
+
+<section id="memory">
+<h2>Memory Optimization</h2>
+<details open><summary>Mnemonics</summary>
+<div class="def"><b>“Goggles Quietly Order Forms Blindly”</b> = Google hacking → Quote test → Order by → Forms → Blind injection (attack anatomy order).</div>
+<div class="def"><b>'--</b> = “comment out the rest” — remember it as cutting the sentence short with scissors (--).</div>
+<div class="def"><b>WAITFOR DELAY = the clock talks when words won't</b> (blind injection uses time, not text).</div></details>
+<details open><summary>Comparison: Error-based vs Blind SQL injection</summary>
+<table><tr><th></th><th>Error-based</th><th>Blind</th></tr>
+<tr><td>Relies on</td><td>Error messages</td><td>No messages returned (timing/behavior instead)</td></tr>
+<tr><td>Detection</td><td>Single quote → observe error</td><td>WAITFOR DELAY → observe response time</td></tr>
+<tr><td>Still can</td><td>Manipulate/destroy/extract data</td><td>Manipulate/destroy/extract data</td></tr></table></details>
+<details open><summary>Comparison: SQLPing vs SQLRecon</summary>
+<table><tr><th>Tool</th><th>Function</th></tr>
+<tr><td>SQLPing 3.0</td><td>Active + passive scans to find SQL Server/MSDE installations</td></tr>
+<tr><td>SQLRecon</td><td>Similar, plus extra techniques to find <i>hidden</i> installations</td></tr></table></details>
+<details open><summary>Common mistakes &amp; traps</summary>
+<div class="tr">SQL injection flaw is usually in the <b>application</b>, not the database engine.</div>
+<div class="tr">A returned error does not tell you the <i>degree</i> of vulnerability, only that it may exist.</div>
+<div class="tr">ORDER BY column count: the <b>last number that did NOT error</b> is the column count, not the one that errored.</div>
+<div class="tr">Blind injection still achieves the same outcomes (manipulate/destroy/extract) as normal injection.</div>
+<div class="tr">Semicolon-stacked statements (e.g. SELECT then UPDATE) work because some DBs allow multiple statements per execution.</div></details>
+<details open><summary>Spaced repetition plan</summary>
+<ul><li><b>Day 0</b>: read + MCQs · <b>Day 1</b>: redo wrong MCQs, recite the attack-anatomy order · <b>Day 3</b>: write the John'-- example and the WAITFOR example from memory · <b>Day 7</b>: Revision sheet only.</li></ul></details>
+</section>
+
+<section id="mcq">
+<h2>Multiple Choice (20)</h2>
+<div class="sc" id="score">Score: 0 / 0</div> <button class="tg" id="rs">Reset</button>
+<div id="qs"></div>
+</section>
+
+<section id="written">
+<h2>Written Questions</h2>
+<div id="wq"></div>
+</section>
+
+<section id="revision">
+<h2>Revision Sheet · Night Before</h2>
+<div class="sheet">
+<h3>Definitions</h3>
+<ul><li><b>SQL</b>: Structured Query Language for database queries</li>
+<li><b>SQL injection</b>: inserting malicious code into a query before execution so attacker code runs</li>
+<li><b>Blind SQL injection</b>: injection used when no messages are returned; relies on timing/behavior (e.g. WAITFOR DELAY)</li>
+<li><b>Google hacking</b>: advanced search queries to find vulnerable sites</li></ul>
+<h3>Key facts</h3>
+<ul><li>Root cause: improper/absent input validation in the web app</li>
+<li>Vulnerability test: trailing single quote → error = possibly vulnerable</li>
+<li>Column count test: <code>order by N</code>, increment until error; last non-error N = column count</li>
+<li>Login bypass: <code>'--</code> comments out the rest of the query</li>
+<li>Recon tools: SQLPing 3.0, SQLRecon</li>
+<li>Impacts: spoofing, price change, data alteration, privilege escalation, DoS, extraction, destruction, transaction tampering</li></ul>
+<h3>Last-minute checks</h3>
+<ul><li>Can I walk through the attack anatomy in order (target → test → columns → form/blind)?</li><li>Can I write the John'-- example query change?</li><li>Can I explain why WAITFOR DELAY reveals table existence?</li></ul>
+</div>
+</section>
+</main>
+<script>
+var S=[["explain","📖 Explanation"],["summary","📝 Summary"],["memory","🧠 Memory"],["mcq","❓ MCQs"],["written","✍️ Written"],["revision","⚡ Revision"]];
+var nav=document.getElementById("nav");
+S.forEach(function(s){var b=document.createElement("button");b.textContent=s[1];b.dataset.id=s[0];b.onclick=function(){show(s[0])};nav.appendChild(b)});
+function show(id){document.querySelectorAll("section").forEach(function(e){e.classList.toggle("on",e.id===id)});nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.id===id)});window.scrollTo({top:0,behavior:"smooth"});try{history.replaceState(null,"","#"+id)}catch(e){}}
+show("explain");
+var th=document.getElementById("th");
+th.onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var n=d==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("t",n)}catch(e){}};
+try{var t=localStorage.getItem("t");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var Q=[
+["SQL stands for:",["Secure Query Logic","Structured Query Language","System Query List","Server Query Line"],1,"SQL = Structured Query Language, used to specify database queries."],
+["SQL injection attacks primarily target:",["Websites/web apps powered by a back-end database","Email servers only","Hardware firewalls","Physical USB ports"],0,"The attack relies on inserting malicious code into queries sent to a back-end database."],
+["The underlying cause of most SQL injection flaws is:",["A flaw in the database engine itself","Improper or absent input validation in the web application","Weak Wi-Fi encryption","Slow network speed"],1,"SQL injection is typically a flaw in the web application, caused by missing input validation."],
+["Which is an indicator that a site may be vulnerable to SQL injection?",["Fast page load","An 'Internal Server Error' message","A password reset email","A CAPTCHA appearing"],1,"Error messages, blank pages, no reaction, or success on malicious input are indicators."],
+["TRICKY: Entering John'-- as a username exploits:",["A buffer overflow","The double-hyphen comment syntax to skip the password check","A DNS vulnerability","A firewall misconfiguration"],1,"'-- comments out the rest of the query, bypassing the AND Password check."],
+["Which is NOT listed as a result of SQL injection?",["Identity spoofing","Denial of service","Alteration of e-commerce prices","Automatically patching the database"],3,"Listed results include spoofing, price alteration, data alteration, privilege escalation, DoS, extraction, destruction, transaction tampering — not auto-patching."],
+["SQLPing 3.0 is used to:",["Encrypt databases","Locate SQL Server/MSDE installations via active and passive scans","Write SQL queries","Block phishing emails"],1,"SQLPing performs active and passive network scans to find SQL Server/MSDE installs."],
+["How does SQLRecon differ from SQLPing?",["It cannot scan networks","It offers extra techniques to find hidden SQL Server installations","It only works offline","It replaces SQL entirely"],1,"SQLRecon is similar but adds techniques for discovering hidden installations."],
+["Google hacking in this context means:",["Hacking Google's servers","Using advanced search queries to find vulnerable sites","Installing malware via Google ads","Using Google Translate to bypass filters"],1,"It's the use of advanced search-query commands to uncover vulnerable sites."],
+["Appending a single quote to a URL parameter and getting an error suggests:",["The site is definitely secure","The site may be vulnerable to SQL injection","The server is offline","The database was deleted"],1,"An SQL error returned after a trailing quote suggests possible vulnerability."],
+["To find the number of columns in a table, an attacker uses:",["WAITFOR DELAY","An incrementing ORDER BY statement until an error appears","A rainbow table","A keylogger"],1,"Increment order by N until an error; the last non-error N is the column count."],
+["HARD: In the ORDER BY technique, the column count equals:",["The number that caused the error","The last number that did NOT cause an error","Always 1","The number of rows returned"],1,"The last entry that did not return an error indicates the number of columns."],
+["Forms are vulnerable to SQL injection when:",["They are connected to a database and don't sanitize input","They only accept numbers","They use HTTPS","They are static HTML"],0,"Any form soliciting data and connected to a database may be vulnerable if input isn't sanitized."],
+["In the email-form example, a trailing single quote causing an error suggests:",["The app sanitizes input correctly","The app may not be sanitizing input properly","The email was sent successfully","The database crashed permanently"],1,"An error after the quote suggests insufficient input sanitization, a possible flaw."],
+["Some databases (e.g. SQL Server, Oracle Siebel) allow:",["Only one statement per execution","Several statements separated by semicolons to execute at once","No special characters at all","Only read-only queries"],1,"This is what enables stacking a malicious statement (like UPDATE) after a SELECT."],
+["Blind SQL injection is used when:",["The attacker is inexperienced","The target returns no messages regardless of input","The database is encrypted","The website has no forms"],1,"Blind injection is used when you're 'flying blind' with no returned messages."],
+["In the WAITFOR DELAY example, a 10-second delay before the message indicates:",["The users table does not exist","The users table exists","The server crashed","Input validation is working"],1,"If the table exists, the query pauses 10 seconds before showing the message; otherwise it shows immediately."],
+["Blind SQL injection can still be used to:",["Only read, never modify data","Manipulate, destroy, or extract data just like other SQL injections","Only destroy data","Nothing useful"],1,"Blind injection can manipulate, destroy, or extract data, like other forms."],
+["TRICKY: A well-designed, properly sanitizing application, when given a trailing single quote, will likely:",["Show a detailed SQL error","Show no message/error at all","Crash the server","Email the admin automatically"],1,"If input is validated/sanitized well, no error message typically appears."],
+["HARD: Which best describes the overall anatomy of a typical SQL injection attack in order?",["Blind injection → Google hacking → ORDER BY → quote test","Acquire target (Google hacking) → test vulnerability (quote) → map columns (ORDER BY) → exploit forms/blind injection","ORDER BY → forms → Google hacking → quote test","Quote test → blind injection → Google hacking → ORDER BY"],1,"The lecture's anatomy: acquire a target, test for vulnerability, determine structure, then exploit via forms or blind techniques."]
+];
+var W=[
+["Short: Define SQL injection and state its main cause. (3 marks)","SQL injection is an attack that inserts malicious code or statements into an existing database query before it executes, so the attacker's own code runs. It is typically caused by flaws in the web application, specifically improper or absent input validation that lets code pass unverified to the database."],
+["Short: Explain the John'-- login bypass example. (3 marks)","A normal query might be SELECT * FROM Users WHERE User_Name = 'John' AND Password = 'Smith'. If the attacker enters John'-- as the username, the query becomes SELECT * FROM Users WHERE User_Name = 'John'-- AND Password = 'Smith', and the double hyphen comments out the password check. If a user named John exists, the attacker can log in as John without knowing the password."],
+["Short: What is blind SQL injection and when is it used? (2 marks)","Blind SQL injection is used when a target returns no messages regardless of input. Rather than relying on error messages, the attacker sends queries designed to force information out indirectly, such as through timing (e.g. WAITFOR DELAY), and can still manipulate, destroy, or extract data."],
+["Long: Describe the anatomy of a typical SQL injection attack, step by step. (10 marks)","First, the attacker acquires a target using Google hacking: advanced search queries such as inurl:index.php?id= to find candidate vulnerable sites. Second, the attacker tests for vulnerability by appending a single quote to a URL parameter; if the site returns a SQL error, it may be vulnerable, though the degree is unknown. Third, the attacker determines the database structure using an incrementing ORDER BY statement; the last number that does not produce an error reveals the number of columns. Fourth, the attacker may exploit forms connected to the database (e.g. a login or email form) by injecting special characters like a single quote, observing whether errors appear due to lack of sanitization. If the target returns no messages at all, the attacker resorts to blind SQL injection, using indirect signals such as timing delays (WAITFOR DELAY) to extract information."],
+["Long: Explain the possible impacts/results of a successful SQL injection attack. (8 marks)","A successful attack can cause identity spoofing by inserting bogus or misleading information into the database; alteration of prices in e-commerce applications; alteration or outright replacement of data with attacker-created content; escalation of privileges; denial of service by flooding the server with requests to overwhelm it; extraction and disclosure of all data on the system; destruction or corruption of data through rewriting or altering it; and elimination or alteration of transactions that have been or will be committed."],
+["Long: Compare error-based detection with blind SQL injection, using examples. (8 marks)","Error-based detection relies on the application returning error messages: appending a single quote to a URL or form field and observing an error (e.g. an SQL error) indicates possible vulnerability, and a well-sanitized application typically shows no message. Blind SQL injection is used when the target shows no messages regardless of input, so the attacker cannot rely on errors. Instead, queries are crafted to force indirect signals, such as the example IF EXISTS(SELECT * FROM users) WAITFOR DELAY '0:0:10'-- , where a 10-second delay before the response indicates the users table exists, while an immediate response indicates it does not. Despite the lack of visible messages, blind injection can still manipulate, destroy, or extract data just like error-based injection."]
+];
+var wq=document.getElementById("wq");
+W.forEach(function(w){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=w[0];var b=document.createElement("button");b.className="tg";b.textContent="Show model answer";var m=document.createElement("div");m.className="model";m.textContent=w[1];b.onclick=function(){var s=m.classList.toggle("s");b.textContent=s?"Hide model answer":"Show model answer"};d.appendChild(p);d.appendChild(b);d.appendChild(m);wq.appendChild(d)});
+</script>
+</body>
+</html>
