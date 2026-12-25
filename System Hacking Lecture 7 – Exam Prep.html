@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>System Hacking Lecture 7 – Exam Prep</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1b1f2a;--mut:#5b6475;--ac:#4f46e5;--acs:#eef0ff;--ok:#15803d;--oks:#e7f6ec;--bad:#b91c1c;--bads:#fdeaea;--hi:#fff3b0;--bd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e7eaf2;--mut:#9aa3b5;--ac:#8b86ff;--acs:#23274a;--ok:#4ade80;--oks:#12301f;--bad:#f87171;--bads:#3a1717;--hi:#5a4b00;--bd:#2a3040}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#e7eaf2;--mut:#9aa3b5;--ac:#8b86ff;--acs:#23274a;--ok:#4ade80;--oks:#12301f;--bad:#f87171;--bads:#3a1717;--hi:#5a4b00;--bd:#2a3040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.bar{max-width:900px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:1.05rem;margin:0}
+nav{max-width:900px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button,.tg{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;white-space:nowrap;transition:.2s}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:18px 16px 60px}
+section{display:none;animation:f .35s ease}section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:0 0 12px;padding:0 16px}
+summary{cursor:pointer;font-weight:650;padding:13px 0;color:var(--ac)}
+details[open] summary{border-bottom:1px solid var(--bd);margin-bottom:10px}
+details>div,details>ul,details>table{margin-bottom:14px}
+mark{background:var(--hi);color:inherit;padding:0 3px;border-radius:3px}
+.def{border-left:4px solid var(--ac);background:var(--acs);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.an{border-left:4px solid var(--ok);background:var(--oks);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.tr{border-left:4px solid var(--bad);background:var(--bads);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--acs)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.q p{margin:0 0 8px;font-weight:600}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);cursor:pointer;font:inherit;transition:.2s}
+.o:hover{border-color:var(--ac)}.o.c{background:var(--oks);border-color:var(--ok)}.o.w{background:var(--bads);border-color:var(--bad)}
+.ex{display:none;margin-top:8px;font-size:.93rem;color:var(--mut)}.ex.s{display:block;animation:f .3s}
+.sc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);background:var(--ac);color:#fff;padding:6px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;font-size:.9rem;z-index:4}
+.model{display:none;background:var(--oks);border-radius:8px;padding:10px 14px;margin-top:8px}.model.s{display:block}
+.tg{margin-top:6px}
+.sheet{border:2px dashed var(--ac);border-radius:14px;padding:6px 18px;background:var(--card)}
+h2{margin:0 0 12px}h3{margin:16px 0 4px}
+</style>
+</head>
+<body>
+<header>
+<div class="bar"><h1>💻 System Hacking · Lecture 7 · Exam Prep</h1><button class="tg" id="th" aria-label="Toggle theme">🌓 Theme</button></div>
+<nav id="nav"></nav>
+</header>
+<main>
+
+<section id="explain" class="on">
+<h2>Deep Explanation</h2>
+<details open><summary>1 · The system-hacking process &amp; password cracking</summary>
+<ul><li>Earlier phases collected a wealth of information, <b>including usernames</b>, which lets you <mark>focus the attack</mark> more closely.</li>
+<li><b>Password cracking</b> = obtaining the credentials of an account in order to gain <b>authorized-looking access</b> to the system <mark>under the guise of a legitimate user</mark>.</li></ul>
+<div class="an">💡 Analogy: you don’t break the door down, you copy a resident’s key and walk in as them.</div></details>
+
+<details open><summary>2 · How passwords are designed (and the problem)</summary>
+<p>A password should be <b>easy to remember</b> yet <b>hard to guess or break</b>. <mark>This is where the problem lies</mark>: humans choose memorable passwords, which makes them guessable. Choosing memorable passwords is not bad in itself; it becomes a <b>liability</b> when they are too simple.</p></details>
+
+<details><summary>3 · Easily cracked passwords</summary>
+<ul><li>Only numbers</li><li>Only letters</li><li>All upper- or all lowercase</li><li>Proper names</li><li>Dictionary words</li><li>Short (<mark>fewer than eight characters</mark>)</li></ul></details>
+
+<details><summary>4 · Passwords are losing effectiveness</summary>
+<p>On their own, passwords are quickly losing effectiveness. More companies are moving to or evaluating <b>multifactor authentication</b>: passwords supplemented with <b>smart cards, biometrics, RSA tokens</b> or other mechanisms, which makes authentication stronger.</p></details>
+
+<details open><summary>5 · Password-cracking techniques (overview table)</summary>
+<table><tr><th>Technique</th><th>How it works</th><th>Key exam point</th></tr>
+<tr><td><b>Dictionary</b></td><td>Tool loaded with a dictionary file (text list of known words, up to the entire dictionary) tests each word</td><td>Systems using <b>passphrases</b> are typically not vulnerable</td></tr>
+<tr><td><b>Brute-force</b></td><td>Every possible combination of characters tried until correct (RSA Labs: exhaustive key search, trying every possible key in turn)</td><td>Slowest but exhaustive</td></tr>
+<tr><td><b>Hybrid</b></td><td>Dictionary attack + modifications: added/substituted special characters and numbers</td><td>P@ssw0rd instead of Password</td></tr>
+<tr><td><b>Syllable</b></td><td>Combination of brute-force and dictionary</td><td>Useful when the password is <b>not a standard word or phrase</b></td></tr>
+<tr><td><b>Rule-based</b></td><td>Advanced; attacker already knows something about the user (phrases, digits they tend to use)</td><td>Needs prior knowledge</td></tr>
+<tr><td><b>Passive online</b></td><td>Sit back and listen: sniffing (e.g. Wireshark), man-in-the-middle, replay</td><td>No direct engagement</td></tr>
+<tr><td><b>Active online</b></td><td>More aggressive, deeper engagement with the target: password guessing, Trojans/spyware/key loggers, hash injection, phishing</td><td>Very effective on weak passwords</td></tr>
+<tr><td><b>Offline</b></td><td>Preys on weaknesses in <b>how passwords are stored</b>, not the passwords themselves: precomputed hashes, distributed network attacks, rainbow attacks</td><td>Plaintext/unencrypted storage is the easiest prize</td></tr></table></details>
+
+<details><summary>6 · Passive online attacks in detail</summary>
+<div class="def"><b>Packet sniffing</b>: a sniffer (packet analyzer) is usually software that captures packets as they flow across the network.</div>
+<ul><li>Anything that transmits credentials in <b>clear text</b> is vulnerable.</li>
+<li>If a password is sent <b>encrypted</b>, you can still intercept it, you just <mark>can’t read it</mark>.</li></ul>
+<div class="def"><b>Replay attack</b>: captured packets are put back on the network, injecting captured information (e.g. a password) toward a resource such as a server to gain access. Valid credentials give access and may allow changing information or obtaining confidential data.</div></details>
+
+<details><summary>7 · Active online: Trojans, spyware, keyloggers</summary>
+<p><b>Keylogging / keyboard sniffing</b> intercepts a password <i>as the user types it</i>. It works when users are victims of keylogging software, or when they regularly log on to systems remotely <b>without protection</b>.</p></details>
+
+<details><summary>8 · Offline: precomputed hashes &amp; rainbow tables</summary>
+<ol><li>The attacker <b>computes hashes for every possible combination</b> of characters <i>before</i> capturing a password.</li>
+<li>Later the attacker captures a password hash from the network.</li>
+<li>Compares it with the pre-generated hashes: a match reveals the password, typically <mark>in a few moments</mark>.</li></ol>
+<div class="an">💡 Analogy: a phone book that maps every number to a name, so you look up instead of calling every number.</div></details>
+
+<details><summary>9 · Other ways to obtain passwords</summary>
+<p><b>Default passwords</b>: set by the manufacturer, documented and given to the consumer, <b>intended to be changed</b>. One of the biggest vulnerabilities yet one of the easiest to fix. Anyone can look them up on public sites such as cirt.net, default-password.info, defaultpassword.us, passwordsdatabase.com, w3dt.net, virus.org, open-sez.me.</p>
+<p><b>Guessing (old school)</b>: 1) locate a valid user; 2) determine a list of potential passwords; 3) rank them from least to most likely; 4) try until access is gained or options are exhausted.</p>
+<p><b>USB password theft</b>: a password-stealing application embedded on a USB drive is physically plugged into the target. Many users store passwords for applications and sites locally, so they can be easily extracted.</p></details>
+
+<details><summary>10 · Defensive takeaways (derived from the lecture)</summary>
+<ul><li>Use long passphrases (8+ characters, mixed types, no names or dictionary words).</li><li>Add multifactor authentication.</li><li>Never send credentials in clear text; protect remote logons.</li><li>Change default passwords; store passwords securely (not plaintext).</li><li>Control physical USB access.</li></ul></details>
+</section>
+
+<section id="summary">
+<h2>Smart Summary</h2>
+<div class="sheet"><ul>
+<li><b>Goal</b>: crack credentials → access as a legitimate user (usernames found earlier focus the attack)</li>
+<li><b>Weak passwords</b>: numbers only · letters only · single case · names · dictionary words · <mark>&lt; 8 chars</mark></li>
+<li><b>Fix</b>: multifactor (smart cards, biometrics, RSA tokens)</li>
+<li><b>Techniques</b>: dictionary · brute-force · hybrid · syllable · rule-based · passive · active · offline</li>
+<li><b>Passive</b>: sniffing (Wireshark), MITM, replay</li>
+<li><b>Active</b>: guessing, Trojan/spyware/keyloggers, hash injection, phishing</li>
+<li><b>Offline</b>: precomputed hashes, distributed network, <mark>rainbow tables</mark></li>
+<li><b>Other</b>: default passwords, old-school guessing (4 steps), USB theft</li></ul></div>
+</section>
+
+<section id="memory">
+<h2>Memory Optimization</h2>
+<details open><summary>Mnemonics</summary>
+<div class="def"><b>“Dull Bears Hunt Sweet Raspberries”</b> = Dictionary, Brute-force, Hybrid, Syllable, Rule-based.</div>
+<div class="def"><b>PAO</b> = Passive (listen) · Active (engage) · Offline (stored). Passive = <b>P</b>ack<b>S</b>niff + <b>R</b>eplay + MITM.</div>
+<div class="def"><b>Guessing: L-D-R-T</b> = Locate user, Determine list, Rank, Try.</div></details>
+<details open><summary>Comparison: Passive vs Active vs Offline</summary>
+<table><tr><th></th><th>Passive online</th><th>Active online</th><th>Offline</th></tr>
+<tr><td>Style</td><td>Listen</td><td>Aggressive, engaged</td><td>Attack stored data</td></tr>
+<tr><td>Examples</td><td>Sniffing, MITM, replay</td><td>Guessing, keyloggers, hash injection, phishing</td><td>Rainbow tables, precomputed hashes, distributed network</td></tr>
+<tr><td>Target</td><td>Traffic</td><td>The victim</td><td>Password storage</td></tr></table></details>
+<details open><summary>Comparison: dictionary family</summary>
+<table><tr><th>Attack</th><th>Built from</th></tr>
+<tr><td>Dictionary</td><td>Word list only</td></tr><tr><td>Hybrid</td><td>Dictionary + added/substituted characters</td></tr>
+<tr><td>Syllable</td><td>Brute-force + dictionary</td></tr><tr><td>Rule-based</td><td>Prior knowledge of the user</td></tr>
+<tr><td>Brute-force</td><td>Every combination, no word list</td></tr></table></details>
+<details open><summary>Common mistakes &amp; traps</summary>
+<div class="tr">Encrypted password in transit is still <b>interceptable</b>, just unreadable.</div>
+<div class="tr">Offline attacks target <b>storage</b>, not password strength.</div>
+<div class="tr">Passphrases resist dictionary attacks, but not necessarily all attacks.</div>
+<div class="tr">Syllable ≠ hybrid: syllable = brute-force + dictionary; hybrid = dictionary + modifications.</div>
+<div class="tr">Rainbow tables are computed <i>before</i> capturing the hash.</div></details>
+<details open><summary>Spaced repetition plan</summary>
+<ul><li><b>Day 0</b>: read + MCQs · <b>Day 1</b>: redo wrong MCQs, recite mnemonics · <b>Day 3</b>: long answers from memory · <b>Day 7</b>: Revision sheet only.</li></ul></details>
+</section>
+
+<section id="mcq">
+<h2>Multiple Choice (20)</h2>
+<div class="sc" id="score">Score: 0 / 0</div> <button class="tg" id="rs">Reset</button>
+<div id="qs"></div>
+</section>
+
+<section id="written">
+<h2>Written Questions</h2>
+<div id="wq"></div>
+</section>
+
+<section id="revision">
+<h2>Revision Sheet · Night Before</h2>
+<div class="sheet">
+<h3>Definitions</h3>
+<ul><li><b>Password cracking</b>: get credentials to access as a legitimate user</li>
+<li><b>Dictionary</b>: word list · <b>Brute-force</b>: all combinations · <b>Hybrid</b>: dictionary + P@ssw0rd-style changes</li>
+<li><b>Syllable</b>: brute-force + dictionary · <b>Rule-based</b>: uses prior knowledge of user</li>
+<li><b>Passive</b>: listen · <b>Active</b>: engage · <b>Offline</b>: attack storage</li>
+<li><b>Sniffer</b>: captures packets · <b>Replay</b>: re-inject captured packets · <b>Rainbow table</b>: precomputed hashes</li></ul>
+<h3>Lists</h3>
+<ul><li>Weak: numbers · letters · single case · names · dictionary words · &lt; 8 chars</li>
+<li>MFA add-ons: smart cards, biometrics, RSA tokens</li>
+<li>Active forms: guessing, Trojan/spyware/keyloggers, hash injection, phishing</li>
+<li>Offline forms: precomputed hashes, distributed network, rainbow</li>
+<li>Guessing steps: locate user → list → rank → try</li></ul>
+<h3>Last-minute checks</h3>
+<ul><li>Can I place each technique under dictionary-family / passive / active / offline?</li><li>Can I explain how a rainbow table works in 3 steps?</li></ul>
+</div>
+</section>
+</main>
+<script>
+var S=[["explain","📖 Explanation"],["summary","📝 Summary"],["memory","🧠 Memory"],["mcq","❓ MCQs"],["written","✍️ Written"],["revision","⚡ Revision"]];
+var nav=document.getElementById("nav");
+S.forEach(function(s){var b=document.createElement("button");b.textContent=s[1];b.dataset.id=s[0];b.onclick=function(){show(s[0])};nav.appendChild(b)});
+function show(id){document.querySelectorAll("section").forEach(function(e){e.classList.toggle("on",e.id===id)});nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.id===id)});window.scrollTo({top:0,behavior:"smooth"});try{history.replaceState(null,"","#"+id)}catch(e){}}
+show("explain");
+var th=document.getElementById("th");
+th.onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var n=d==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("t",n)}catch(e){}};
+try{var t=localStorage.getItem("t");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var Q=[
+["Password cracking aims to:",["Destroy the system","Obtain account credentials to access the system as a legitimate user","Encrypt user files","Install a firewall"],1,"The goal is access under the guise of a legitimate user."],
+["Which is a characteristic of an easily cracked password?",["Fewer than eight characters","Mixed case with symbols","A long passphrase","Random digits and letters"],0,"Short passwords (under eight characters) are weak, along with numbers-only, letters-only, names and dictionary words."],
+["Why are passwords commonly weak?",["Systems forbid long ones","Humans choose memorable passwords that are easy to guess","Hashes are reversible","Keyboards limit characters"],1,"Memorability versus guessability is the core problem."],
+["Which supplements passwords in multifactor authentication?",["Dictionary files","Sniffers","Biometrics","Rainbow tables"],2,"Smart cards, biometrics and RSA tokens strengthen authentication."],
+["A dictionary attack uses:",["A text file of known words","Every possible character combination","Captured packets","A USB drive"],0,"The dictionary file is a list of known words."],
+["Systems using passphrases are typically NOT vulnerable to:",["Keylogging","Replay","Dictionary attacks","Phishing"],2,"The lecture states passphrases typically resist dictionary attacks."],
+["Brute-force attacks:",["Try every possible combination until the correct one is found","Only try common words","Only listen to traffic","Only use rainbow tables"],0,"Exhaustive key search tries every possible key in turn."],
+["P@ssw0rd instead of Password is an example for which attack?",["Brute-force","Hybrid","Passive","Replay"],1,"Hybrid modifies dictionary words with special characters and numbers."],
+["TRICKY: The syllable attack combines:",["Dictionary and phishing","Hybrid and rainbow","Brute-force and dictionary","Sniffing and replay"],2,"Syllable = brute-force + dictionary, useful for non-standard words."],
+["A rule-based attack assumes the attacker:",["Has prior knowledge of the user’s likely phrases and digits","Knows nothing","Owns the server","Uses only Wireshark"],0,"Rule-based is advanced and relies on prior knowledge."],
+["Passive online attacks are carried out by:",["Phishing the victim","Sitting back and listening","Plugging in USB drives","Using precomputed hashes"],1,"Examples: sniffing, MITM, replay."],
+["Which is an ACTIVE online attack?",["Packet sniffing","Replay attack","Rainbow table","Keylogger"],3,"Active forms: guessing, Trojans/spyware/keyloggers, hash injection, phishing."],
+["Offline attacks prey on weaknesses in:",["Network cables","How passwords are stored","User training","Wireless signals"],1,"They target storage, not the password itself."],
+["TRICKY: If a password is sent encrypted over a network, a sniffer:",["Cannot intercept it","Can intercept it but cannot read it","Can read it easily","Decrypts it automatically"],1,"Encryption does not prevent capture, only readability."],
+["A replay attack:",["Guesses passwords in order","Places captured packets back on the network to gain access","Reverses a hash","Installs spyware"],1,"Captured credentials are injected toward a server."],
+["HARD: Rainbow tables are generated:",["After capturing the hash","Before capturing the password hash","Only by the user","By the server"],1,"All hashes are precomputed, then compared with the captured hash."],
+["A rainbow table typically reveals a password:",["After years","In a few moments","Never","Only offline in days"],1,"Comparison with pre-generated hashes is quick."],
+["Default passwords are:",["Random per user","Set by the manufacturer and meant to be changed","Impossible to look up","Always strong"],1,"They are documented and publicly lookup-able, a major vulnerability."],
+["Correct order of old-school guessing:",["Try, rank, locate, list","Locate user, list passwords, rank, try","List, try, rank, locate","Rank, locate, try, list"],1,"Locate a valid user → determine list → rank least to most likely → try."],
+["HARD: USB password theft works because:",["USBs encrypt passwords","Users often store passwords locally, so a plugged-in stealer app can extract them","USBs sniff networks","Servers send passwords by USB"],1,"The app is embedded on a USB and plugged in physically."]
+];
+var W=[
+["Short: Define password cracking and state why usernames matter. (2 marks)","Password cracking is obtaining the credentials of an account to gain access to the system under the guise of a legitimate user. Usernames gathered earlier let the attacker focus the attack more closely."],
+["Short: Differentiate hybrid and syllable attacks. (3 marks)","A hybrid attack builds on the dictionary attack by adding or substituting special characters and numbers, e.g. P@ssw0rd for Password. A syllable attack combines brute-force and dictionary methods and is useful when the password is not a standard word or phrase."],
+["Short: What is a replay attack? (2 marks)","After credentials are captured and extracted, the packets are placed back on the network and directed at a resource such as a server, so the valid credentials give access and possibly the ability to change or obtain confidential data."],
+["Long: Explain the categories of password attacks with examples. (10 marks)","Passive online: listening only, via sniffing tools such as Wireshark, man-in-the-middle and replay attacks; clear-text credentials are vulnerable, and encrypted ones can be captured but not read. Active online: more aggressive and engaged with the target; password guessing, Trojans/spyware/keyloggers, hash injection and phishing; very effective against weak passwords. Offline: target the way passwords are stored, e.g. unencrypted files, using precomputed hashes, distributed network attacks and rainbow tables. In addition, dictionary, brute-force, hybrid, syllable and rule-based attacks differ in how guesses are generated."],
+["Long: Describe how rainbow tables work and why they are effective. (8 marks)","A rainbow table is a set of precomputed hashes: the attacker computes the hash of every possible combination of characters before capturing any password. Later the password hash is captured from the network and compared with the stored hashes. Because everything is generated ahead of time, finding a match is a simple comparison, typically revealing the password in a few moments. It is an offline attack as it exploits how passwords are stored and hashed."],
+["Long: Why are passwords losing effectiveness, and what makes a password weak or strong? (8 marks)","Humans choose memorable passwords that are easy to guess. Weak passwords: numbers only, letters only, single case, proper names, dictionary words, and fewer than eight characters. Passwords alone are losing effectiveness, so organizations adopt multifactor authentication, supplementing passwords with smart cards, biometrics, RSA tokens or other mechanisms. Default passwords must be changed, since they are publicly documented, and passphrases resist dictionary attacks."]
+];
+var ans=0,tot=0,sc=document.getElementById("score");
+function build(){ans=0;tot=0;sc.textContent="Score: 0 / 0";var box=document.getElementById("qs");box.innerHTML="";
+Q.forEach(function(q,i){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=(i+1)+". "+q[0];d.appendChild(p);var ex=document.createElement("div");ex.className="ex";ex.textContent="Explanation: "+q[3];var done=false;
+q[1].forEach(function(o,j){var b=document.createElement("button");b.className="o";b.textContent=String.fromCharCode(65+j)+". "+o;b.onclick=function(){if(done)return;done=true;tot++;var bs=d.querySelectorAll(".o");bs[q[2]].classList.add("c");if(j===q[2])ans++;else b.classList.add("w");ex.classList.add("s");sc.textContent="Score: "+ans+" / "+tot};d.appendChild(b)});
+d.appendChild(ex);box.appendChild(d)})}
+document.getElementById("rs").onclick=build;build();
+var wq=document.getElementById("wq");
+W.forEach(function(w){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=w[0];var b=document.createElement("button");b.className="tg";b.textContent="Show model answer";var m=document.createElement("div");m.className="model";m.textContent=w[1];b.onclick=function(){var s=m.classList.toggle("s");b.textContent=s?"Hide model answer":"Show model answer"};d.appendChild(p);d.appendChild(b);d.appendChild(m);wq.appendChild(d)});
+</script>
+</body>
+</html>
