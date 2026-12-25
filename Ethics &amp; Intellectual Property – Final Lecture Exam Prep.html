@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethics &amp; Intellectual Property – Final Lecture – Exam Prep</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1b1f2a;--mut:#5b6475;--ac:#4f46e5;--acs:#eef0ff;--ok:#15803d;--oks:#e7f6ec;--bad:#b91c1c;--bads:#fdeaea;--hi:#fff3b0;--bd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--tx:#e7eaf2;--mut:#9aa3b5;--ac:#8b86ff;--acs:#23274a;--ok:#4ade80;--oks:#12301f;--bad:#f87171;--bads:#3a1717;--hi:#5a4b00;--bd:#2a3040}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--tx:#e7eaf2;--mut:#9aa3b5;--ac:#8b86ff;--acs:#23274a;--ok:#4ade80;--oks:#12301f;--bad:#f87171;--bads:#3a1717;--hi:#5a4b00;--bd:#2a3040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.bar{max-width:900px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:1.05rem;margin:0}
+nav{max-width:900px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button,.tg{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem;white-space:nowrap;transition:.2s}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:18px 16px 60px}
+section{display:none;animation:f .35s ease}section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:0 0 12px;padding:0 16px}
+summary{cursor:pointer;font-weight:650;padding:13px 0;color:var(--ac)}
+details[open] summary{border-bottom:1px solid var(--bd);margin-bottom:10px}
+details>div,details>ul,details>table{margin-bottom:14px}
+mark{background:var(--hi);color:inherit;padding:0 3px;border-radius:3px}
+.def{border-left:4px solid var(--ac);background:var(--acs);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.an{border-left:4px solid var(--ok);background:var(--oks);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.tr{border-left:4px solid var(--bad);background:var(--bads);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--acs)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.q p{margin:0 0 8px;font-weight:600}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);cursor:pointer;font:inherit;transition:.2s}
+.o:hover{border-color:var(--ac)}.o.c{background:var(--oks);border-color:var(--ok)}.o.w{background:var(--bads);border-color:var(--bad)}
+.ex{display:none;margin-top:8px;font-size:.93rem;color:var(--mut)}.ex.s{display:block;animation:f .3s}
+.sc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);background:var(--ac);color:#fff;padding:6px 14px;border-radius:999px;display:inline-block;margin-bottom:12px;font-size:.9rem;z-index:4}
+.model{display:none;background:var(--oks);border-radius:8px;padding:10px 14px;margin-top:8px}.model.s{display:block}
+.tg{margin-top:6px}
+.sheet{border:2px dashed var(--ac);border-radius:14px;padding:6px 18px;background:var(--card)}
+h2{margin:0 0 12px}h3{margin:16px 0 4px}
+</style>
+</head>
+<body>
+<header>
+<div class="bar"><h1>⚖️ Ethics &amp; IP · Final Lecture · Exam Prep</h1><button class="tg" id="th" aria-label="Toggle theme">🌓 Theme</button></div>
+<nav id="nav"></nav>
+</header>
+<main>
+<section id="explain" class="on">
+<h2>Deep Explanation</h2>
+
+<details open><summary>1 · Are IT workers professionals?</summary>
+<div class="def"><b>Profession</b>: a calling requiring specialized knowledge and long, intensive academic preparation.</div>
+<p>Professionals: need advanced training/experience; exercise discretion/judgment (work can't be standardized); contribute to society and keep learning for life; carry special rights and responsibilities. Examples: programmers, systems analysts, software engineers, DBAs, LAN administrators, CIOs.</p>
+<div class="tr">⚠️ <b>Legal view</b>: IT workers do <mark>NOT</mark> meet the legal definition of a professional — not licensed by state/federal government, not liable for malpractice.</div></details>
+
+<details open><summary>2 · Seven forces changing professional services</summary>
+<ol><li><b>Client sophistication</b> — clients drive hard bargains</li><li><b>Governance</b> — driven by major scandals</li><li><b>Connectivity</b> — instant communications</li><li><b>Transparency</b> — work-in-progress visible in real time</li><li><b>Modularization</b> — modules can be outsourced</li><li><b>Globalization</b> — worldwide sourcing</li><li><b>Commoditization</b> — low-end services become commodities</li></ol></details>
+
+<details open><summary>3 · Six relationships IT workers must manage</summary>
+<table><tr><th>Relationship</th><th>Key issues</th></tr>
+<tr><td>Employers</td><td>Piracy, trade secrets, whistleblowing</td></tr>
+<tr><td>Clients</td><td>Trust, conflicts, fraud, breach</td></tr>
+<tr><td>Suppliers</td><td>Fair dealing, bribery vs gifts</td></tr>
+<tr><td>Other professionals</td><td>Résumé inflation, info sharing</td></tr>
+<tr><td>IT users</td><td>Meet needs, discourage misuse</td></tr>
+<tr><td>Society</td><td>Benefit without causing harm</td></tr></table></details>
+
+<details><summary>4 · IT workers and employers — three key areas</summary>
+<div class="def"><b>Software piracy</b>: illegally copying software or enabling unauthorized access. The <b>BSA</b> (Adobe, Apple, Microsoft…) fights it; thousands of cases a year.</div>
+<div class="def"><b>Trade secrets</b>: information unknown to the public, kept confidential; costly to develop, somewhat unique.</div>
+<div class="def"><b>Whistle-blowing</b>: exposing a negligent, illegal, unethical or dangerous act; done when it threatens the <b>public interest</b>.</div></details>
+
+<details><summary>5 · IT workers and clients</summary>
+<p><b>IT worker provides</b>: hardware, software or services at an agreed cost and time frame. <b>Client provides</b>: compensation, access to key contacts, work space.</p>
+<p><b>Mutual trust</b>: the client trusts the IT worker to act in the client's best interest; the IT worker trusts the client to share information, ask questions, decide wisely.</p>
+<div class="tr">⚠️ Where it goes wrong: <b>conflict of interest</b> (recommending your own products to fix problems you found); <b>inaccurate status reporting</b> → finger pointing and heated disputes.</div></details>
+
+<details><summary>6 · Fraud, misrepresentation, breach of contract</summary>
+<div class="def"><b>Fraud</b>: obtaining goods, services or property through deception or trickery — it is a <b>crime</b>.</div>
+<div class="def"><b>Misrepresentation</b>: a false or incomplete statement of material fact; if it led to a contract, the victim may cancel or seek damages.</div>
+<div class="def"><b>Breach of contract</b>: one party fails to meet the contract; in a <b>material breach</b> the other side may rescind, seek restitution, and stop performing.</div>
+<p>IT projects are joint efforts between vendor and customer — when problems arise, it's hard to say who is at fault.</p></details>
+
+<details><summary>7 · IT workers and suppliers: bribe or gift?</summary>
+<p>Good supplier relationships come from fair dealing and reasonable demands. <b>Bribery</b> = giving money, property or favors to gain a business advantage. The US <b>FCPA</b> makes bribing foreign officials a crime; the <b>UN Convention Against Corruption</b> fights it globally.</p>
+<table><tr><th>Bribes</th><th>Gifts</th></tr>
+<tr><td>Made in secret — neither legal nor moral</td><td>Made openly, as a gesture of goodwill</td></tr>
+<tr><td>Often made indirectly through a third party</td><td>Made directly from donor to recipient</td></tr>
+<tr><td>Create an obligation to favor the donor</td><td>Come with no expectation of a future favor</td></tr></table>
+<p>Rule of thumb: <mark>no gift should ever be hidden</mark> — and donor and recipient may see it differently.</p></details>
+
+<details><summary>8 · Other professionals, IT users and society</summary>
+<p><mark>30%</mark> of US job applications show résumé inflation. Another issue: inappropriate sharing of corporate information.</p>
+<p><b>Toward IT users</b>: understand users' needs/abilities; deliver products that meet needs; discourage piracy/misuse of resources; prevent inappropriate info sharing.</p>
+<p><b>Toward society</b>: provide significant benefits; cause no harm through actions; follow codes of ethics from professional bodies.</p></details>
+
+<details><summary>9 · Professional codes of ethics</summary>
+<div class="def">A <b>code of ethics</b> states the principles and core values essential to an occupational group: what it aspires to be, the rules members follow, often a commitment to continuing education.</div>
+<p>Benefits: ethical decision making; high standards of practice and behavior; trust and respect from the public; a benchmark for self-assessment.</p></details>
+
+<details><summary>10 · Professional organizations and certification</summary>
+<p>No universal code of ethics and no single preeminent body. Prominent organizations: <b>ACM, IEEE-CS, AITP, SANS Institute</b>.</p>
+<table><tr><th>Vendor certifications</th><th>Industry association certifications</th></tr>
+<tr><td>Can raise salaries/career prospects; for narrow roles; written exam or hands-on lab; training can be expensive</td><td>Need more experience and broader view; renewal fees, continuing education; lag behind new technologies</td></tr></table></details>
+
+<details><summary>11 · Government licensing of IT workers</summary>
+<p>A <b>license</b> = government-issued permission to practice, usually after passing a test (doctors, lawyers, CPAs, engineers). Goal: protect public safety.</p>
+<table><tr><th>Case for licensing</th><th>Why it's hard</th></tr>
+<tr><td>Encourages highest standards; encourages following a code of ethics; violators punished; without it — no heightened duty of care, no malpractice</td><td>No accepted core body of knowledge; unclear who manages exams; no body to accredit education programs; no body to assess individual competence</td></tr></table></details>
+
+<details><summary>12 · IT professional malpractice</summary>
+<ol><li><b>Negligence</b>: not doing what a reasonable person would do — or doing what they would not do.</li>
+<li><b>Duty of care</b>: the obligation to protect people from unreasonable harm/risk; judged by the reasonable person/reasonable professional standard.</li>
+<li><b>Professional malpractice</b>: professionals who breach the duty of care are liable for injuries their negligence causes.</li></ol></details>
+
+<details><summary>13 · Ethical issues for IT users</summary>
+<p><b>Common issues</b>: software piracy; inappropriate use of computing resources (wastes time, can lead to lawsuits); inappropriate sharing of private data (employees, customers) and confidential company information.</p>
+<p><b>A good IT usage policy</b>: sets rights, responsibilities, boundaries; lets management punish violators; sets guidelines for company software; defines appropriate use of IT resources; structures systems to protect data; installs and maintains a corporate firewall.</p></details>
+
+<details><summary>14 · Compliance and auditing</summary>
+<div class="def"><b>Compliance</b> = acting in line with policies, guidelines and laws such as <b>Sarbanes-Oxley</b> (internal controls) and <b>HIPAA</b> (healthcare data privacy). Non-compliance risks criminal or civil penalties.</div>
+<p><b>Meeting the challenge</b>: compliance-tracking software; management consultants; a Chief Compliance Officer.</p>
+<p><b>Audit committee</b> (board subset): integrity of accounting; legal compliance; oversees auditors.</p>
+<p><b>Internal audit team</b>: checks controls work; safeguards assets; measures policy compliance; checks info reliability.</p></details>
+
+<details open><summary>15 · Intellectual property: the three laws</summary>
+<div class="def"><b>Intellectual property</b> = "works of the mind" that are distinct and owned or created by a person or group.</div>
+<table><tr><th></th><th>Copyright</th><th>Patent</th><th>Trade secret</th></tr>
+<tr><td>Protects</td><td>Authored works (expression, not ideas)</td><td>Inventions — products/processes</td><td>Confidential business information</td></tr>
+<tr><td>Requirement</td><td>Original; fits a copyrightable category</td><td>Useful, novel, non-obvious, statutory class</td><td>Kept secret with reasonable steps</td></tr>
+<tr><td>Duration</td><td>Life of author + 70 years</td><td>Granted after ~35 months average</td><td>No time limit</td></tr>
+<tr><td>Key law</td><td>Sonny Bono Act, DMCA, PRO-IP</td><td>USPTO; US territory only</td><td>UTSA, Economic Espionage Act</td></tr></table></details>
+
+<details><summary>16 · Copyrights: rights, term and fair use</summary>
+<p><b>Exclusive rights</b>: distribute, display, perform, reproduce, make derivative works.</p>
+<p><b>Term</b>: <mark>life + 70 years</mark> for works created after 1 Jan 1978 (Sonny Bono Copyright Term Extension Act). Pre-1978 works still in term: <b>95 years</b>.</p>
+<p><b>Fair use factors</b>: purpose and character of use; nature of the work; portion used; effect on the work's value.</p>
+<div class="tr">⚠️ Key idea: an <b>idea cannot be copyrighted</b> — only its <b>expression</b>.</div></details>
+
+<details><summary>17 · Copyright laws and treaties</summary>
+<table><tr><th>Law/Treaty</th><th>What it does</th></tr>
+<tr><td>PRO-IP Act (2008)</td><td>Stronger enforcement, much higher penalties for infringement</td></tr>
+<tr><td>GATT</td><td>Trade agreement among 117 countries that created the WTO; protection still varies by country</td></tr>
+<tr><td>WTO TRIPS (1994)</td><td>Minimum protection levels for copyright, patents, trade secrets; software protected as literary works</td></tr>
+<tr><td>WIPO</td><td>UN agency for IP owners; Copyright Treaty adds protection for electronic media</td></tr></table>
+<div class="def"><b>DMCA</b>: civil and criminal penalties; bans tools that circumvent copy protection; safe harbor for ISPs that follow "notice and takedown" procedures.</div></details>
+
+<details><summary>18 · Patents</summary>
+<p>A <b>USPTO</b> grant letting the owner exclude others from making, using or selling an invention — blocks even independent creation, but only within the <b>US</b>.</p>
+<p><b>Four tests</b>: (1) in one of five statutory classes, (2) useful, (3) novel, (4) not obvious to a skilled person.</p>
+<p>Stats: <b>35.3 months</b> average from filing to decision; <b>$3–10M</b> average cost of a patent lawsuit; <b>20,000</b> software patents issued per year.</p></details>
+
+<details><summary>19 · Patent strategies and abusive tactics</summary>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>Cross-licensing</b></td><td>Big firms agree not to sue each other; small firms must license patents they use</td></tr>
+<tr><td><b>Defensive publishing</b></td><td>Publish the idea to establish prior art: cheap, fast, no lawyers</td></tr>
+<tr><td><b>Patent troll</b></td><td>Acquires patents only to license them to others, not to make anything</td></tr>
+<tr><td><b>Submarine patent</b></td><td>A patented process hidden inside a standard until the standard is widely adopted</td></tr>
+<tr><td><b>Patent farming</b></td><td>Getting a standards body to adopt a patented item without disclosing it, then demanding royalties</td></tr></table>
+<p>Before you file: do a <b>patent search</b> first — <b>prior art</b> is the existing body of knowledge.</p></details>
+
+<details><summary>20 · Trade secrets and employees</summary>
+<p><b>Why use trade secret law</b>: no time limit; no application or fees; can't be ruled invalid like patents. But: <b>independent discovery is allowed</b>.</p>
+<p><b>Employees are the greatest threat</b>: customer lists aren't automatically secret (educate staff); nondisclosure clauses (hard to enforce); noncompete agreements; review confidentiality at exit interview.</p>
+<p>Maximum penalties for trade secret theft under the <b>Economic Espionage Act (1996)</b>: <mark>$10M + 15 years</mark>.</p></details>
+
+<details open><summary>21 · Six key IP issues in IT</summary>
+<table><tr><th>Issue</th><th>Meaning</th></tr>
+<tr><td><b>Plagiarism</b></td><td>Passing off others' ideas or words as your own; fought with detection tools like Turnitin</td></tr>
+<tr><td><b>Reverse engineering</b></td><td>Taking a product apart to understand, copy or improve it; courts allow it for interoperability</td></tr>
+<tr><td><b>Open source code</b></td><td>Source free to use and modify; many eyes improve reliability and fix bugs fast (GPL, OSI)</td></tr>
+<tr><td><b>Competitive intelligence</b></td><td>Legal, public information — unlike industrial espionage, which uses illegal means</td></tr>
+<tr><td><b>Trademark infringement</b></td><td>Using a mark that is the same as or confusingly similar to another's</td></tr>
+<tr><td><b>Cybersquatting</b></td><td>Registering famous names as domains to resell; register all variants to prevent it</td></tr></table></details>
+</section>
+
+<section id="summary">
+<h2>Smart Summary</h2>
+<div class="sheet"><ul>
+<li><b>IT workers ≠ legal professionals</b>: not licensed, not liable for malpractice, but still carry ethical duties</li>
+<li><b>7 forces</b>: sophistication, governance, connectivity, transparency, modularization, globalization, commoditization</li>
+<li><b>6 relationships</b>: employers, clients, suppliers, other professionals, IT users, society</li>
+<li><b>Employer issues</b>: piracy (BSA), trade secrets, whistleblowing (public interest)</li>
+<li><b>Client issues</b>: trust, conflict of interest, inaccurate reporting, fraud, misrepresentation, breach of contract</li>
+<li><b>Bribe vs gift</b>: secret/indirect/obligating vs open/direct/no-strings</li>
+<li><b>Résumé inflation</b>: 30% of US applications</li>
+<li><b>Code of ethics</b>: principles + values + rules + continuing education</li>
+<li><b>Orgs</b>: ACM, IEEE-CS, AITP, SANS; vendor vs industry-association certifications</li>
+<li><b>Licensing</b>: protects public safety but lacks a core body of knowledge/accrediting body</li>
+<li><b>Malpractice</b>: negligence → breach of duty of care → liability</li>
+<li><b>IT user policy</b>: rights/boundaries, punishment, software rules, data protection, firewall</li>
+<li><b>Compliance</b>: Sarbanes-Oxley, HIPAA; audit committee vs internal audit team</li>
+<li><b>IP = 3 laws</b>: Copyright (expression, life+70), Patent (invention, ~35mo, US only), Trade secret (confidential, no time limit)</li>
+<li><b>Fair use factors</b>: purpose, nature, portion, effect on value</li>
+<li><b>Patent tests</b>: statutory class, useful, novel, non-obvious</li>
+<li><b>Patent abuse</b>: troll, submarine patent, patent farming vs legitimate cross-licensing/defensive publishing</li>
+<li><b>Trade secret threat</b>: employees; EEA penalty $10M+15yrs</li>
+<li><b>6 IP issues</b>: plagiarism, reverse engineering, open source, competitive intelligence, trademark infringement, cybersquatting</li></ul></div>
+</section>
+
+<section id="memory">
+<h2>Memory Optimization</h2>
+<details open><summary>Mnemonics</summary>
+<div class="def"><b>“Clients Govern Connections Transparently, Modules Go Commodity”</b> = 7 forces: Client sophistication, Governance, Connectivity, Transparency, Modularization, Globalization, Commoditization.</div>
+<div class="def"><b>“Employers Cheat Suppliers, Others Use Society”</b> = 6 relationships: Employers, Clients, Suppliers, Others (professionals), Users, Society.</div>
+<div class="def"><b>Bribes = Secret, Indirect, Obligating (SIO)</b>; <b>Gifts = Open, Direct, No-strings (ODN)</b>.</div>
+<div class="def"><b>Copyright = Creativity's expression; Patent = Practical invention; Trade secret = Totally hidden forever</b> (3 Cs/Ps/Ts to recall duration logic).</div>
+<div class="def"><b>Patent tests: C-U-N-N</b> = statutory Class, Useful, Novel, Not obvious.</div></details>
+<details open><summary>Comparison: Copyright vs Patent vs Trade secret</summary>
+<table><tr><th></th><th>Copyright</th><th>Patent</th><th>Trade secret</th></tr>
+<tr><td>Protects</td><td>Expression</td><td>Invention</td><td>Confidential info</td></tr>
+<tr><td>Duration</td><td>Life + 70 yrs</td><td>Time-limited (grant ~35 mo wait)</td><td>No time limit</td></tr>
+<tr><td>Scope</td><td>Wherever treaty applies</td><td>US only</td><td>As long as kept secret</td></tr>
+<tr><td>Risk</td><td>Infringement claims</td><td>Can be invalidated</td><td>Independent discovery allowed</td></tr></table></details>
+<details open><summary>Comparison: Bribe vs Gift</summary>
+<table><tr><th>Bribe</th><th>Gift</th></tr><tr><td>Secret</td><td>Open</td></tr><tr><td>Indirect (3rd party)</td><td>Direct</td></tr><tr><td>Creates obligation</td><td>No expectation of favor</td></tr></table></details>
+<details open><summary>Common mistakes &amp; traps</summary>
+<div class="tr">IT workers are NOT legally "professionals" (no license, no malpractice liability) — but they still have professional-style ethical duties.</div>
+<div class="tr">Copyright protects <b>expression</b>, not the underlying idea.</div>
+<div class="tr">A patent blocks even <b>independent invention</b>; trade secret law does NOT (independent discovery is legal).</div>
+<div class="tr">Competitive intelligence (legal, public) ≠ industrial espionage (illegal means).</div>
+<div class="tr">Reverse engineering is allowed by courts specifically for <b>interoperability</b>.</div>
+<div class="tr">A patent troll makes nothing; a submarine patent hides inside a standard; patent farming hides a patent from a standards body then demands royalties — don't mix these up.</div></details>
+<details open><summary>Spaced repetition plan</summary>
+<ul><li><b>Day 0</b>: read + MCQs · <b>Day 1</b>: redo wrong MCQs, recite 6 relationships and 3 IP laws · <b>Day 3</b>: write long answers from memory · <b>Day 7</b>: Revision sheet only.</li></ul></details>
+</section>
+
+<section id="mcq">
+<h2>Multiple Choice (30)</h2>
+<div class="sc" id="score">Score: 0 / 0</div> <button class="tg" id="rs">Reset</button>
+<div id="qs"></div>
+</section>
+
+<section id="written">
+<h2>Written Questions</h2>
+<div id="wq"></div>
+</section>
+
+<section id="revision">
+<h2>Revision Sheet · Night Before</h2>
+<div class="sheet">
+<h3>Definitions</h3>
+<ul><li><b>Profession</b>: calling needing specialized knowledge + long academic prep</li>
+<li><b>Fraud</b>: obtaining via deception, a crime · <b>Misrepresentation</b>: false/incomplete material statement · <b>Breach of contract</b>: failing to meet terms</li>
+<li><b>Negligence</b>: not acting as a reasonable person would · <b>Duty of care</b>: obligation to prevent unreasonable harm · <b>Malpractice</b>: liable breach of duty of care</li>
+<li><b>Intellectual property</b>: owned/created works of the mind</li>
+<li><b>Prior art</b>: existing body of knowledge checked before filing a patent</li></ul>
+<h3>Key numbers</h3>
+<ul><li>Résumé inflation: <b>30%</b> of US applications</li>
+<li>Copyright: <b>life + 70</b> years (post-1978); pre-1978: <b>95</b> years</li>
+<li>Patent: <b>~35.3 months</b> to decision; lawsuit cost <b>$3–10M</b>; <b>20,000</b> software patents/year</li>
+<li>Trade secret theft (EEA 1996): up to <b>$10M + 15 years</b></li></ul>
+<h3>Lists</h3>
+<ul><li>6 relationships: employers, clients, suppliers, other professionals, IT users, society</li>
+<li>Fair use factors: purpose, nature, portion, effect on value</li>
+<li>Patent tests: statutory class, useful, novel, non-obvious</li>
+<li>6 IP issues: plagiarism, reverse engineering, open source, competitive intelligence, trademark infringement, cybersquatting</li></ul>
+<h3>Last-minute checks</h3>
+<ul><li>Can I explain why IT workers aren't legal professionals?</li><li>Can I compare copyright/patent/trade secret on protection, duration, scope?</li><li>Can I distinguish patent troll vs submarine patent vs patent farming?</li></ul>
+</div>
+</section>
+</main>
+<script>
+var S=[["explain","📖 Explanation"],["summary","📝 Summary"],["memory","🧠 Memory"],["mcq","❓ MCQs"],["written","✍️ Written"],["revision","⚡ Revision"]];
+var nav=document.getElementById("nav");
+S.forEach(function(s){var b=document.createElement("button");b.textContent=s[1];b.dataset.id=s[0];b.onclick=function(){show(s[0])};nav.appendChild(b)});
+function show(id){document.querySelectorAll("section").forEach(function(e){e.classList.toggle("on",e.id===id)});nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.id===id)});window.scrollTo({top:0,behavior:"smooth"});try{history.replaceState(null,"","#"+id)}catch(e){}}
+show("explain");
+var th=document.getElementById("th");
+th.onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var n=d==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("t",n)}catch(e){}};
+try{var t=localStorage.getItem("t");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+var Q=[
+["By the LEGAL definition, IT workers are:",["Licensed professionals","Not professionals — not licensed, not liable for malpractice","Government employees by default","Always certified engineers"],1,"IT workers do not meet the legal definition of a professional: not licensed, not liable for malpractice."],
+["Which is NOT one of the seven forces changing professional services?",["Connectivity","Transparency","Commoditization","Unionization"],3,"The seven forces are client sophistication, governance, connectivity, transparency, modularization, globalization, commoditization."],
+["'Modularization' as a force means:",["Modules can be outsourced","Work becomes invisible","Clients become less demanding","Services become free"],0,"Modularization lets modules of work be outsourced."],
+["Which relationship involves 'piracy, trade secrets, whistleblowing'?",["Clients","Employers","Suppliers","Society"],1,"These are the key issues in the IT worker–employer relationship."],
+["The BSA fights:",["Patent trolls","Software piracy","Cybersquatting","Trademark infringement"],1,"BSA (Adobe, Apple, Microsoft, etc.) fights software piracy with thousands of cases a year."],
+["Whistle-blowing is done primarily when:",["A manager asks for a raise","An act threatens the public interest","A competitor underbids","A client is unhappy"],1,"Whistle-blowing exposes negligent, illegal, unethical or dangerous acts threatening the public interest."],
+["A conflict of interest in client relationships includes:",["Reporting status accurately","Recommending your own products to fix problems you found","Signing an NDA","Following a code of ethics"],1,"This is explicitly listed as a way the client relationship goes wrong."],
+["Obtaining goods or property through deception or trickery is:",["Misrepresentation","Breach of contract","Fraud","Whistle-blowing"],2,"Fraud is obtaining goods, services or property through deception or trickery; it is a crime."],
+["A 'material breach' of contract allows the other party to:",["Do nothing","Rescind, seek restitution, and stop performing","Automatically sue for fraud","Ignore the contract silently"],1,"In a material breach, the other side may rescind, seek restitution and stop performing."],
+["TRICKY: Which best distinguishes a bribe from a gift?",["Bribes are always larger in value","Bribes are made secretly and create an obligation; gifts are open with no expectation of favor","Gifts are illegal; bribes are legal","There is no real difference"],1,"Bribes: secret, indirect, obligating. Gifts: open, direct, no expectation of a future favor."],
+["The US law that makes bribing foreign officials a crime is the:",["DMCA","FCPA","HIPAA","UTSA"],1,"The FCPA (Foreign Corrupt Practices Act) makes bribing foreign officials a crime."],
+["Approximately what percent of US job applications show résumé inflation?",["5%","30%","60%","90%"],1,"The lecture states 30% of US job applications show résumé inflation."],
+["A code of ethics does all of the following EXCEPT:",["Support ethical decision making","Set high standards of practice and behavior","Guarantee government licensing","Serve as a benchmark for self-assessment"],2,"A code of ethics does not grant or guarantee government licensing."],
+["Which is a prominent IT professional organization mentioned in the lecture?",["OSHA","ACM","FDA","SEC"],1,"ACM, IEEE-CS, AITP, and SANS Institute are named."],
+["Vendor certifications are typically characterized by:",["Broad experience requirements","Narrow roles, exam or hands-on lab, can be expensive","No renewal needed ever","Guaranteed government licensing"],1,"Vendor certifications are for narrow roles, tested by exam/lab, and training can be costly."],
+["Which is a reason government licensing of IT workers is difficult?",["Too many licensing bodies exist","No accepted core body of knowledge and no body to assess competence","IT workers are already licensed","There's too much funding for it"],1,"No accepted core body of knowledge, unclear exam management, no accrediting or competence-assessment body."],
+["Duty of care is judged by:",["The IT worker's own opinion","The reasonable person / reasonable professional standard","Company revenue","Client's mood"],1,"Duty of care is judged by the reasonable person/reasonable professional standard."],
+["Professional malpractice arises when:",["A professional follows the rules perfectly","A professional breaches duty of care causing injury","A client cancels a contract","A patent expires"],1,"Professionals who breach the duty of care are liable for injuries their negligence causes."],
+["A good IT usage policy should NOT:",["Define appropriate use of resources","Install and maintain a firewall","Allow unrestricted, unmonitored data sharing","Let management punish violators"],2,"A good policy protects data and restricts inappropriate sharing, not allows it."],
+["HIPAA primarily concerns:",["Internal financial controls","Healthcare data privacy","Software patents","Trademark law"],1,"HIPAA concerns healthcare data privacy; Sarbanes-Oxley concerns internal controls."],
+["The audit committee's role includes:",["Writing code","Overseeing auditors and legal compliance","Filing patents","Managing customer service"],1,"The audit committee oversees auditors, accounting integrity, and legal compliance."],
+["Copyright protects:",["Ideas themselves","The expression of authored works","Confidential business information only","Inventions and processes"],1,"Copyright protects authored works' expression, not ideas; an idea cannot be copyrighted."],
+["The standard copyright term for works created after 1 Jan 1978 is:",["20 years","Life of author + 70 years","95 years flat","Indefinite"],1,"Life + 70 years, per the Sonny Bono Copyright Term Extension Act. Pre-1978 works: 95 years."],
+["Which is NOT one of the fair use factors?",["Purpose and character of use","Nature of the work","Portion used","Price of the original work"],3,"Fair use factors: purpose/character, nature of work, portion used, effect on the work's value (not price)."],
+["A patent, once granted, blocks:",["Only copying, not independent invention","Even independent creation of the same invention, within the US","Nothing legally enforceable","Only use outside the US"],1,"A patent blocks even independent creation, but only within the US."],
+["Which is NOT one of the four tests an invention must pass for a patent?",["Useful","Novel","Not obvious","Profitable"],3,"The four tests are: in a statutory class, useful, novel, not obvious — not profitability."],
+["A 'patent troll' is best described as:",["A firm that invents and manufactures its patents","A firm that acquires patents only to license them, without making anything","A government patent examiner","A company practicing defensive publishing"],1,"A patent troll acquires patents solely to license them to others, not to produce anything."],
+["TRICKY: A 'submarine patent' refers to:",["A patent for underwater technology","A patented process hidden inside a standard until the standard is widely adopted","A patent granted instantly","An expired patent"],1,"It's a patented process hidden inside a standard until the standard becomes widely adopted, then enforced."],
+["Trade secret protection differs from patent protection because trade secrets:",["Have a fixed 20-year term","Have no time limit but allow independent discovery","Require USPTO filing","Cannot protect business information"],1,"Trade secrets have no time limit, no filing fees, but independent discovery of the same secret is legal."],
+["HARD: Which best distinguishes competitive intelligence from industrial espionage?",["Both are illegal","Competitive intelligence uses legal, public information; espionage uses illegal means","Espionage is always more profitable","There is no difference"],1,"Competitive intelligence is legal and based on public information, unlike industrial espionage."]
+];
+var W=[
+["Short: Why do IT workers not meet the legal definition of a professional? (2 marks)","IT workers are not licensed by state or federal government and are not liable for malpractice, so even though they exercise specialized judgment, they do not meet the strict legal definition of a profession such as medicine or law."],
+["Short: Distinguish a bribe from a gift. (3 marks)","A bribe is made in secret, often indirectly through a third party, and creates an obligation for the recipient to favor the donor; it is neither legal nor moral. A gift is made openly and directly, as a gesture of goodwill, with no expectation of a future favor. The rule of thumb is that no gift should ever be hidden."],
+["Short: What are negligence, duty of care, and malpractice? (3 marks)","Negligence is not doing what a reasonable person would do, or doing what they would not do. Duty of care is the obligation to protect people from unreasonable harm or risk, judged by the reasonable person or reasonable professional standard. Professional malpractice occurs when a professional breaches this duty of care and is liable for the injuries their negligence causes."],
+["Long: Compare copyright, patent, and trade secret protection. (10 marks)","Copyright protects authored works' expression (not the underlying idea), requires originality and fitting a copyrightable category, and lasts for the life of the author plus 70 years under laws like the Sonny Bono Act and DMCA. A patent protects inventions, whether products or processes, and requires the invention be useful, novel, non-obvious and in a statutory class; it is granted by the USPTO after roughly 35 months on average and applies only within the US, but blocks even independent invention. A trade secret protects confidential business information kept secret through reasonable steps, has no time limit and no filing requirement under laws like the UTSA and Economic Espionage Act, but unlike a patent, independent discovery of the same secret by someone else is legal."],
+["Long: Explain the six key IP issues in IT with examples. (10 marks)","Plagiarism is passing off others' ideas or words as one's own, fought using detection tools like Turnitin. Reverse engineering is taking a product apart to understand, copy, or improve it; courts generally allow this for interoperability purposes. Open source code is source code that is free to use and modify, where many contributors improve reliability and fix bugs quickly, governed by licenses such as the GPL and organizations like OSI. Competitive intelligence is the legal gathering of public information about competitors, distinct from industrial espionage, which uses illegal means. Trademark infringement is using a mark that is identical or confusingly similar to another's registered mark. Cybersquatting is registering a famous name as a domain with the intent to resell it, which companies try to prevent by registering all likely variants."],
+["Long: Describe abusive and legitimate patent strategies. (8 marks)","Legitimate strategies include cross-licensing, where large firms agree not to sue each other over patents while smaller firms must license what they use, and defensive publishing, where an idea is published to establish prior art cheaply and quickly without pursuing a patent. Abusive tactics include the patent troll, a firm that acquires patents purely to license them to others without producing anything; the submarine patent, where a patented process is hidden inside a standard until the standard is widely adopted, after which the patent holder enforces it; and patent farming, where a company gets a standards body to adopt a patented item without disclosing the patent, then later demands royalties. Before filing, it is advisable to perform a patent search to check prior art, the existing body of knowledge."]
+];
+var ans=0,tot=0,sc=document.getElementById("score");
+function build(){ans=0;tot=0;sc.textContent="Score: 0 / 0";var box=document.getElementById("qs");box.innerHTML="";
+Q.forEach(function(q,i){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=(i+1)+". "+q[0];d.appendChild(p);var ex=document.createElement("div");ex.className="ex";ex.textContent="Explanation: "+q[3];var done=false;
+q[1].forEach(function(o,j){var b=document.createElement("button");b.className="o";b.textContent=String.fromCharCode(65+j)+". "+o;b.onclick=function(){if(done)return;done=true;tot++;var bs=d.querySelectorAll(".o");bs[q[2]].classList.add("c");if(j===q[2])ans++;else b.classList.add("w");ex.classList.add("s");sc.textContent="Score: "+ans+" / "+tot};d.appendChild(b)});
+d.appendChild(ex);box.appendChild(d)})}
+document.getElementById("rs").onclick=build;build();
+var wq=document.getElementById("wq");
+W.forEach(function(w){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=w[0];var b=document.createElement("button");b.className="tg";b.textContent="Show model answer";var m=document.createElement("div");m.className="model";m.textContent=w[1];b.onclick=function(){var s=m.classList.toggle("s");b.textContent=s?"Hide model answer":"Show model answer"};d.appendChild(p);d.appendChild(b);d.appendChild(m);wq.appendChild(d)});
+</script>
+</body>
+</html>
